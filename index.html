@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Serenamente - Prototipo Interactivo</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Roboto:wght@400;500;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<style>
+			body {
+				background-color: #374151;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				min-height: 100vh;
+				margin: 0;
+				font-family: "Roboto", sans-serif;
+				overflow: hidden;
+			}
+
+			.font-lora {
+				font-family: "Lora", serif;
+			}
+			.font-roboto {
+				font-family: "Roboto", sans-serif;
+			}
+
+			.phone-container {
+				width: 430px;
+				height: 912px;
+				max-height: 95vh;
+				background-color: #f5f5f5;
+				border-radius: 40px;
+				box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+				border: 12px solid #111;
+				overflow: hidden;
+				display: none;
+				flex-direction: column;
+				position: relative;
+			}
+
+			.phone-container.active {
+				display: flex;
+				animation: fadeIn 0.3s ease-in-out;
+			}
+
+			@keyframes fadeIn {
+				from {
+					opacity: 0;
+					transform: translateY(10px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			.phone-container::before {
+				content: "";
+				position: absolute;
+				top: 12px;
+				left: 50%;
+				transform: translateX(-50%);
+				width: 160px;
+				height: 30px;
+				background-color: #111;
+				border-radius: 20px;
+				z-index: 50;
+			}
+
+			.phone-footer {
+				width: 100%;
+				height: 30px;
+				flex-shrink: 0;
+				background-color: #f5f5f5;
+				border-top: 1px solid #e5e7eb;
+				z-index: 40;
+			}
+
+			.phone-footer-bar {
+				width: 130px;
+				height: 5px;
+				background-color: #4b5563;
+				border-radius: 10px;
+				margin: 12px auto 0 auto;
+			}
+
+			::-webkit-scrollbar {
+				width: 6px;
+			}
+			::-webkit-scrollbar-track {
+				background: transparent;
+			}
+			::-webkit-scrollbar-thumb {
+				background: #cbd5e1;
+				border-radius: 10px;
+			}
+		</style>
+
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						colors: {
+							primary: "#4CAF50",
+							secondary: "#2196F3",
+							background: "#F5F5F5",
+							"text-dark": "#333333",
+						},
+					},
+				},
+			};
+
+			document.addEventListener("DOMContentLoaded", () => {
+				const links = document.querySelectorAll('a[href^="#"]');
+
+				function navigateTo(viewId) {
+					const views = document.querySelectorAll(".view-container");
+					views.forEach(v => v.classList.remove("active"));
+
+					const target = document.querySelector(viewId);
+					if (target) {
+						target.classList.add("active");
+					}
+				}
+
+				links.forEach(link => {
+					link.addEventListener("click", e => {
+						const targetId = link.getAttribute("href");
+						if (targetId && targetId !== "#") {
+							e.preventDefault();
+							navigateTo(targetId);
+						}
+					});
+				});
+			});
+		</script>
+	</head>
+	<body>
+		<!-- 1. BIENVENIDA -->
+		<div id="view-welcome" class="phone-container view-container active">
+			<main
+				class="flex-1 p-8 flex flex-col justify-center items-center text-center mt-10"
+			>
+				<div class="text-primary mb-8">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						class="w-32 h-32"
+					>
+						<path
+							d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"
+							opacity=".3"
+						/>
+						<path
+							d="M12 4C9.2 4 7 6.2 7 9c0 2.2 1.5 4 4 4.9V18c0 1.1.9 2 2 2s2-.9 2-2v-4.1c2.5-.9 4-3 4-4.9 0-2.8-2.2-5-5-5zm0 7c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3z"
+						/>
+					</svg>
+				</div>
+				<h1 class="font-lora text-5xl font-bold text-primary mb-4">
+					Serenamente
+				</h1>
+				<p class="font-roboto text-lg text-text-dark mb-24">
+					Tu primer paso hacia el bienestar.
+				</p>
+				<div class="w-full max-w-sm">
+					<a
+						href="#view-register"
+						class="w-full block p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 transition-colors mb-4 text-center"
+						>Crear Cuenta</a
+					>
+					<a
+						href="#view-login"
+						class="w-full block p-4 bg-white border-2 border-primary text-primary text-lg font-bold rounded-lg hover:bg-green-50 transition-colors text-center"
+						>Iniciar Sesión</a
+					>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 2. LOGIN -->
+		<div id="view-login" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center gap-4 border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px"
+			>
+				<a href="#view-welcome" class="flex items-center gap-2">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="2"
+						stroke="currentColor"
+						class="w-6 h-6 text-text-dark"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 19.5L8.25 12l7.5-7.5"
+						/>
+					</svg>
+					<span class="text-sm font-medium text-text-dark"
+						>Volver a Inicio</span
+					>
+				</a>
+			</header>
+			<main class="flex-1 p-6 overflow-y-auto">
+				<h1 class="font-lora text-3xl font-bold text-text-dark mb-8">
+					Iniciar Sesión
+				</h1>
+				<div class="space-y-4">
+					<div>
+						<label class="block text-sm font-medium text-text-dark mb-1"
+							>Correo Electrónico</label
+						>
+						<input
+							type="email"
+							placeholder="ejemplo@correo.com"
+							class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary"
+						/>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-text-dark mb-1"
+							>Contraseña</label
+						>
+						<input
+							type="password"
+							placeholder="Tu contraseña"
+							class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary"
+						/>
+					</div>
+					<a
+						href="#view-menu"
+						class="w-full block text-center p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 transition-colors mt-6"
+						>Iniciar Sesión</a
+					>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 3. REGISTRO -->
+		<div id="view-register" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center gap-4 border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px"
+			>
+				<a href="#view-welcome" class="flex items-center gap-2">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="2"
+						stroke="currentColor"
+						class="w-6 h-6 text-text-dark"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 19.5L8.25 12l7.5-7.5"
+						/>
+					</svg>
+					<span class="text-sm font-medium text-text-dark"
+						>Volver a Inicio</span
+					>
+				</a>
+			</header>
+			<main class="flex-1 p-6 overflow-y-auto">
+				<h1 class="font-lora text-3xl font-bold text-text-dark mb-8">
+					Crear Cuenta
+				</h1>
+				<div class="space-y-4">
+					<div>
+						<label class="block text-sm font-medium text-text-dark mb-1"
+							>Nombre Completo</label
+						>
+						<input
+							type="text"
+							placeholder="Tu nombre y apellido"
+							class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary"
+						/>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-text-dark mb-1"
+							>Correo Electrónico</label
+						>
+						<input
+							type="email"
+							placeholder="ejemplo@correo.com"
+							class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary"
+						/>
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-text-dark mb-1"
+							>Contraseña</label
+						>
+						<input
+							type="password"
+							placeholder="Mínimo 8 caracteres"
+							class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary"
+						/>
+					</div>
+					<a
+						href="#view-menu"
+						class="w-full block text-center p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 transition-colors mt-6"
+						>Registrarme</a
+					>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 4. MENÚ PRINCIPAL -->
+		<div id="view-menu" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center justify-between border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<h1 class="font-lora text-xl font-bold text-primary">Menú Principal</h1>
+			</header>
+			<main class="flex-1 p-6 overflow-y-auto flex flex-col justify-between">
+				<nav class="space-y-2">
+					<a
+						href="#view-chat"
+						class="flex items-center gap-4 p-4 rounded-lg bg-primary text-white font-bold"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke-width="2"
+							stroke="currentColor"
+							class="w-7 h-7"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+							/>
+						</svg>
+						<span>Chat IA</span>
+					</a>
+					<a
+						href="#view-perfil"
+						class="flex items-center gap-4 p-4 rounded-lg text-text-dark hover:bg-gray-100 font-medium"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke-width="2"
+							stroke="currentColor"
+							class="w-7 h-7"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
+							/>
+						</svg>
+						<span>Mi Perfil</span>
+					</a>
+					<a
+						href="#view-miscitas"
+						class="flex items-center gap-4 p-4 rounded-lg text-text-dark hover:bg-gray-100 font-medium"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke-width="2"
+							stroke="currentColor"
+							class="w-7 h-7"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
+							/>
+						</svg>
+						<span>Mis Citas</span>
+					</a>
+				</nav>
+				<div class="space-y-4 mt-8">
+					<a
+						href="#view-escalada"
+						class="w-full block p-4 bg-secondary text-white text-lg font-bold rounded-lg hover:bg-blue-600 transition-colors text-center"
+						>Ayuda Profesional</a
+					>
+					<a
+						href="#view-welcome"
+						class="w-full block p-4 bg-gray-200 text-text-dark text-lg font-bold rounded-lg hover:bg-gray-300 transition-colors text-center"
+						>Cerrar Sesión</a
+					>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 5. CHATBOT IA -->
+		<div id="view-chat" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center justify-between border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<a href="#view-menu" class="text-primary flex items-center gap-2">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="3"
+						stroke="currentColor"
+						class="w-5 h-5"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 19.5L8.25 12l7.5-7.5"
+						/>
+					</svg>
+					<span class="font-bold">Volver</span>
+				</a>
+				<h1 class="font-lora text-lg font-bold text-text-dark">Serene IA</h1>
+			</header>
+			<main class="flex-1 p-4 overflow-y-auto space-y-4">
+				<div class="flex justify-start">
+					<div class="bg-gray-100 p-3 rounded-lg max-w-[80%] shadow-sm">
+						<p class="text-sm text-text-dark">
+							¡Hola! Soy Serene, tu asistente de IA. Estoy aquí para escucharte.
+							¿Cómo te sientes hoy?
+						</p>
+					</div>
+				</div>
+				<div class="flex justify-end">
+					<div
+						class="bg-primary text-white p-3 rounded-lg max-w-[80%] shadow-sm"
+					>
+						<p class="text-sm">
+							La verdad, me siento muy estresado por los exámenes finales.
+						</p>
+					</div>
+				</div>
+				<div class="flex justify-start">
+					<div class="bg-gray-100 p-3 rounded-lg max-w-[80%] shadow-sm">
+						<p class="text-sm text-text-dark">
+							Entiendo perfectamente. El estrés por los exámenes es muy común.
+							Recuerda que si necesitas hablar con un especialista puedes ir a
+							la sección de Ayuda Profesional.
+						</p>
+					</div>
+				</div>
+			</main>
+			<div
+				class="w-full p-3 bg-white border-t border-gray-200 flex-shrink-0 flex items-center gap-2"
+				style="background-color: #f5f5f5"
+			>
+				<input
+					type="text"
+					placeholder="Escribe tu mensaje..."
+					class="w-full p-3 border border-gray-300 rounded-full focus:outline-none"
+				/>
+				<button
+					class="bg-primary text-white p-3 rounded-full hover:bg-green-600 transition-colors shadow-sm"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="2"
+						stroke="currentColor"
+						class="w-6 h-6"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.875L6 12z"
+						/>
+					</svg>
+				</button>
+			</div>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 6. AYUDA PROFESIONAL (ESCALADA) -->
+		<div
+			id="view-escalada"
+			class="phone-container view-container bg-white relative"
+		>
+			<header
+				class="w-full p-4 flex items-center justify-between border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<h1 class="font-lora text-xl font-bold text-primary">Menú</h1>
+			</header>
+			<main class="flex-1 p-6" style="background-color: #ffffff"></main>
+
+			<div class="absolute inset-0 bg-black/60 z-20"></div>
+			<div
+				class="absolute inset-0 flex items-center justify-center p-6 z-30 mt-10"
+			>
+				<div class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-sm">
+					<div class="flex justify-end mb-2">
+						<a href="#view-menu" class="text-gray-400 hover:text-gray-600">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke-width="2.5"
+								stroke="currentColor"
+								class="w-7 h-7"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="M6 18L18 6M6 6l12 12"
+								/>
+							</svg>
+						</a>
+					</div>
+					<h1
+						class="font-lora text-2xl font-bold text-text-dark text-center mb-2"
+					>
+						Ayuda Profesional
+					</h1>
+					<p class="font-roboto text-center text-gray-600 mb-6">
+						Conecta con un profesional certificado de forma inmediata.
+					</p>
+
+					<div class="space-y-4 mb-8">
+						<a
+							href="#view-directorio"
+							class="block p-4 border-2 border-secondary rounded-lg bg-blue-50 transition-colors"
+						>
+							<div class="flex items-center gap-4">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke-width="2"
+									stroke="currentColor"
+									class="w-8 h-8 text-secondary"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h10.5a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25H4.5A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"
+									/>
+								</svg>
+								<div>
+									<h3 class="font-roboto text-base font-bold text-text-dark">
+										Videollamada
+									</h3>
+									<p class="font-roboto text-sm text-gray-600">
+										$250.00 MXN / sesión
+									</p>
+								</div>
+							</div>
+						</a>
+					</div>
+					<a
+						href="#view-directorio"
+						class="w-full block p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 transition-colors text-center"
+						>Continuar al Directorio</a
+					>
+				</div>
+			</div>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 7. DIRECTORIO -->
+		<div id="view-directorio" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center gap-4 border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<a href="#view-menu" class="flex items-center gap-2">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="2"
+						stroke="currentColor"
+						class="w-6 h-6 text-text-dark"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 19.5L8.25 12l7.5-7.5"
+						/>
+					</svg>
+					<span class="text-sm font-medium text-text-dark">Volver</span>
+				</a>
+			</header>
+			<main class="flex-1 overflow-y-auto" style="background-color: #f5f5f5">
+				<div class="p-6">
+					<h1 class="font-lora text-3xl font-bold text-text-dark mb-6">
+						Directorio de Profesionales
+					</h1>
+					<div class="space-y-4">
+						<a
+							href="#view-profesional"
+							class="flex items-center gap-4 bg-white p-4 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow"
+						>
+							<div
+								class="w-20 h-20 rounded-full bg-secondary flex items-center justify-center text-white text-2xl font-bold border-4 border-white ring-2 ring-secondary"
+							>
+								ER
+							</div>
+							<div class="flex-1">
+								<h3 class="font-lora text-xl font-bold text-text-dark">
+									Dra. Elena Ramírez
+								</h3>
+								<p class="font-roboto text-sm text-gray-600 mb-1">
+									Especialista en Ansiedad
+								</p>
+								<div class="flex items-center">
+									<span class="text-primary">★</span
+									><span class="text-primary">★</span
+									><span class="text-primary">★</span
+									><span class="text-primary">★</span
+									><span class="text-gray-300">☆</span>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 8. PERFIL PROFESIONAL -->
+		<div id="view-profesional" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center justify-between border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<a
+					href="#view-directorio"
+					class="flex items-center gap-2 text-sm font-medium text-secondary hover:underline"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="3"
+						stroke="currentColor"
+						class="w-4 h-4"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 19.5L8.25 12l7.5-7.5"
+						/>
+					</svg>
+					<span>Directorio</span>
+				</a>
+			</header>
+			<main class="flex-1 overflow-y-auto" style="background-color: #ffffff">
+				<div
+					class="p-6 flex flex-col items-center text-center border-b border-gray-200"
+				>
+					<div
+						class="w-32 h-32 rounded-full bg-secondary flex items-center justify-center text-white text-4xl font-bold border-4 border-white ring-4 ring-secondary mb-4"
+					>
+						ER
+					</div>
+					<h1 class="font-lora text-3xl font-bold text-text-dark">
+						Dra. Elena Ramírez
+					</h1>
+					<p class="font-roboto text-base text-gray-600 mb-3">
+						Especialista en Ansiedad y Estrés
+					</p>
+				</div>
+				<div class="p-6 border-b border-gray-200">
+					<a
+						href="#view-agendar"
+						class="w-full block p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 text-center shadow-lg"
+						>Agendar Cita</a
+					>
+				</div>
+				<div class="p-6">
+					<h3 class="font-lora text-xl font-bold text-text-dark mb-2">
+						Biografía
+					</h3>
+					<p class="font-roboto text-base text-gray-700 leading-relaxed">
+						Psicóloga clínica con experiencia ayudando a estudiantes a navegar
+						los desafíos del estrés académico.
+					</p>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 9. AGENDAR CITA -->
+		<div id="view-agendar" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center justify-between border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<a
+					href="#view-profesional"
+					class="flex items-center gap-2 text-sm font-medium text-secondary hover:underline"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="3"
+						stroke="currentColor"
+						class="w-4 h-4"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 19.5L8.25 12l7.5-7.5"
+						/>
+					</svg>
+					<span>Volver</span>
+				</a>
+			</header>
+			<main class="flex-1 overflow-y-auto" style="background-color: #f5f5f5">
+				<div class="p-6">
+					<h1 class="font-lora text-3xl font-bold text-text-dark mb-4">
+						Agendar Cita
+					</h1>
+					<div
+						class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 mb-6"
+					>
+						<h2
+							class="font-lora text-lg font-bold text-text-dark text-center mb-4"
+						>
+							Noviembre 2025
+						</h2>
+						<div class="grid grid-cols-7 gap-1 text-center">
+							<span class="p-2">15</span>
+							<span class="p-2">16</span>
+							<span class="p-2 bg-primary text-white rounded-full font-bold"
+								>17</span
+							>
+							<span class="p-2">18</span>
+							<span class="p-2">19</span>
+							<span class="p-2">20</span>
+							<span class="p-2">21</span>
+						</div>
+					</div>
+					<div>
+						<h3 class="font-roboto text-lg font-bold text-text-dark mb-4">
+							Horarios Disponibles
+						</h3>
+						<div class="grid grid-cols-3 gap-3">
+							<a
+								href="#"
+								class="p-3 bg-white border border-gray-300 rounded-lg text-center font-medium text-text-dark"
+								>09:00 AM</a
+							>
+							<a
+								href="#"
+								class="p-3 bg-secondary text-white border border-secondary rounded-lg text-center font-bold"
+								>10:00 AM</a
+							>
+							<a
+								href="#"
+								class="p-3 bg-white border border-gray-300 rounded-lg text-center font-medium text-text-dark"
+								>11:00 AM</a
+							>
+						</div>
+					</div>
+					<div class="mt-8">
+						<a
+							href="#view-pago"
+							class="w-full block p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 transition-colors text-center"
+							>Confirmar Cita</a
+						>
+					</div>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 10. PASARELA DE PAGO -->
+		<div id="view-pago" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center justify-between border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<a
+					href="#view-agendar"
+					class="flex items-center gap-2 text-sm font-medium text-secondary hover:underline"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="3"
+						stroke="currentColor"
+						class="w-4 h-4"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 19.5L8.25 12l7.5-7.5"
+						/>
+					</svg>
+					<span>Volver</span>
+				</a>
+			</header>
+			<main class="flex-1 overflow-y-auto" style="background-color: #f5f5f5">
+				<div class="p-6">
+					<h1 class="font-lora text-3xl font-bold text-text-dark mb-8">
+						Realizar Pago
+					</h1>
+					<div
+						class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 mb-6"
+					>
+						<h2 class="font-lora text-lg font-bold text-text-dark mb-2">
+							Resumen de tu compra
+						</h2>
+						<div class="flex justify-between items-center border-b pb-2 mb-2">
+							<span class="font-roboto text-base text-gray-600"
+								>Servicio de Videollamada</span
+							>
+							<span class="font-roboto text-base text-text-dark font-medium"
+								>$250.00</span
+							>
+						</div>
+						<div class="flex justify-between items-center">
+							<span class="font-roboto text-lg font-bold text-text-dark"
+								>Total</span
+							>
+							<span class="font-roboto text-lg font-bold text-primary"
+								>$250.00 MXN</span
+							>
+						</div>
+					</div>
+					<div
+						class="space-y-4 bg-white p-6 rounded-lg shadow-sm border border-gray-200"
+					>
+						<div>
+							<label class="block text-sm font-medium text-text-dark mb-1"
+								>Número de Tarjeta</label
+							>
+							<input
+								type="text"
+								placeholder="0000 0000 0000 0000"
+								class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary"
+							/>
+						</div>
+						<div>
+							<label class="block text-sm font-medium text-text-dark mb-1"
+								>Nombre en la Tarjeta</label
+							>
+							<input
+								type="text"
+								placeholder="Tu nombre completo"
+								class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary"
+							/>
+						</div>
+						<a
+							href="#view-confirmacion"
+							class="w-full block text-center p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 mt-6"
+							>Pagar $250.00</a
+						>
+					</div>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 11. CONFIRMACIÓN -->
+		<div id="view-confirmacion" class="phone-container view-container bg-white">
+			<main
+				class="flex-1 p-6 overflow-y-auto flex flex-col justify-center items-center text-center mt-10"
+				style="background-color: #f5f5f5"
+			>
+				<div
+					class="w-32 h-32 bg-primary/20 rounded-full flex items-center justify-center text-primary mb-6"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="2"
+						stroke="currentColor"
+						class="w-20 h-20"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+						/>
+					</svg>
+				</div>
+				<h1 class="font-lora text-3xl font-bold text-text-dark mb-4">
+					¡Cita Confirmada!
+				</h1>
+				<p class="font-roboto text-base text-gray-600 mb-8 max-w-xs">
+					Hemos agendado tu cita de Videollamada para el Lunes 17 a las 10:00
+					AM.
+				</p>
+				<a
+					href="#view-miscitas"
+					class="w-full max-w-sm block p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 transition-colors text-center"
+					>Ir a Mis Citas</a
+				>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 12. MI PERFIL -->
+		<div id="view-perfil" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center justify-between border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<a
+					href="#view-menu"
+					class="flex items-center gap-2 text-sm font-medium text-secondary hover:underline"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="3"
+						stroke="currentColor"
+						class="w-4 h-4"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 19.5L8.25 12l7.5-7.5"
+						/>
+					</svg>
+					<span>Volver al Menú</span>
+				</a>
+			</header>
+			<main class="flex-1 overflow-y-auto" style="background-color: #f5f5f5">
+				<div class="p-6">
+					<h1 class="font-lora text-3xl font-bold text-text-dark mb-8">
+						Mi Perfil
+					</h1>
+					<div
+						class="flex flex-col items-center mb-8 bg-white p-6 rounded-lg shadow-sm border border-gray-200"
+					>
+						<div
+							class="w-24 h-24 rounded-full bg-secondary text-white flex items-center justify-center mb-4 font-bold text-2xl"
+						>
+							HG
+						</div>
+						<h2 class="font-lora text-2xl font-bold text-text-dark">
+							Hendrick Galarza
+						</h2>
+						<p class="font-roboto text-base text-gray-600">
+							ejemplo@correo.com
+						</p>
+					</div>
+					<div
+						class="bg-white rounded-lg shadow-sm border border-gray-200 divide-y divide-gray-200"
+					>
+						<a
+							href="#view-miscitas"
+							class="flex justify-between items-center p-4 hover:bg-gray-50"
+						>
+							<span class="font-roboto text-base text-text-dark font-medium"
+								>Mis Citas</span
+							>
+							<span class="text-gray-400">></span>
+						</a>
+					</div>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 13. MIS CITAS -->
+		<div id="view-miscitas" class="phone-container view-container bg-white">
+			<header
+				class="w-full p-4 flex items-center justify-between border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<a
+					href="#view-menu"
+					class="flex items-center gap-2 text-sm font-medium text-secondary hover:underline"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke-width="3"
+						stroke="currentColor"
+						class="w-4 h-4"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M15.75 19.5L8.25 12l7.5-7.5"
+						/>
+					</svg>
+					<span>Volver</span>
+				</a>
+			</header>
+			<main class="flex-1 overflow-y-auto" style="background-color: #f5f5f5">
+				<div class="p-6">
+					<h1 class="font-lora text-3xl font-bold text-text-dark mb-8">
+						Mis Citas
+					</h1>
+					<div class="mb-8">
+						<h2 class="font-roboto text-xl font-bold text-text-dark mb-4">
+							Próxima Cita
+						</h2>
+						<div
+							class="bg-white p-5 rounded-lg shadow-sm border border-gray-200"
+						>
+							<p class="font-roboto text-sm text-gray-600 mb-1">
+								Videollamada con:
+							</p>
+							<h3 class="font-lora text-xl font-bold text-text-dark mb-3">
+								Dra. Elena Ramírez
+							</h3>
+							<p class="font-roboto text-base font-medium text-gray-600 mb-6">
+								Lunes, 17 Nov - 10:00 AM
+							</p>
+							<a
+								href="#view-videollamada"
+								class="w-full block p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 transition-colors text-center"
+								>Unirse a la Cita</a
+							>
+						</div>
+					</div>
+				</div>
+			</main>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+
+		<!-- 14. VIDEOLLAMADA -->
+		<div
+			id="view-videollamada"
+			class="phone-container view-container bg-gray-900 relative"
+		>
+			<div
+				class="absolute inset-0 bg-gray-700 flex justify-center items-center"
+			>
+				<span class="text-white text-2xl font-bold opacity-30"
+					>Video Profesional Simulando...</span
+				>
+			</div>
+			<div class="absolute inset-0 flex flex-col justify-between z-10">
+				<header
+					class="w-full p-4 flex items-center justify-between"
+					style="padding-top: 50px"
+				>
+					<div class="bg-black/50 p-3 rounded-lg">
+						<h2 class="font-lora text-lg font-bold text-white">
+							Dra. Elena Ramírez
+						</h2>
+					</div>
+					<div class="bg-black/50 p-3 rounded-lg">
+						<h2 class="font-lora text-lg font-bold text-white">08:30</h2>
+					</div>
+				</header>
+				<div
+					class="w-32 h-48 rounded-lg overflow-hidden border-2 border-white shadow-lg absolute top-32 right-4 bg-gray-400 flex justify-center items-center"
+				>
+					<span class="text-white font-bold text-sm">Tu Video</span>
+				</div>
+				<footer
+					class="w-full p-6 flex justify-center items-center gap-6 bg-black/50 backdrop-blur-sm"
+					style="padding-bottom: 40px"
+				>
+					<button
+						class="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center text-white"
+					>
+						Mic
+					</button>
+					<button
+						class="w-16 h-16 bg-white/30 rounded-full flex items-center justify-center text-white"
+					>
+						Cam
+					</button>
+					<a
+						href="#view-calificar"
+						class="w-20 h-16 bg-red-600 rounded-full flex items-center justify-center text-white font-bold hover:bg-red-700"
+						>Colgar</a
+					>
+				</footer>
+			</div>
+		</div>
+
+		<!-- 15. CALIFICAR CITA (MODAL) -->
+		<div
+			id="view-calificar"
+			class="phone-container view-container bg-white relative"
+		>
+			<header
+				class="w-full p-4 flex items-center justify-between border-b border-gray-200 flex-shrink-0"
+				style="padding-top: 50px; background-color: #f5f5f5"
+			>
+				<h1 class="font-lora text-xl font-bold text-primary">Mis Citas</h1>
+			</header>
+			<main class="flex-1 p-6" style="background-color: #f5f5f5"></main>
+
+			<div class="absolute inset-0 bg-black/60 z-20"></div>
+			<div class="absolute inset-0 flex items-center justify-center p-6 z-30">
+				<div class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-sm mt-10">
+					<h1
+						class="font-lora text-2xl font-bold text-text-dark text-center mb-2"
+					>
+						Califica tu sesión
+					</h1>
+					<p class="font-roboto text-center text-gray-600 mb-6">
+						con Dra. Elena Ramírez
+					</p>
+					<div class="flex justify-center gap-2 text-4xl mb-6 text-primary">
+						<span>★</span><span>★</span><span>★</span><span>★</span
+						><span class="text-gray-300">★</span>
+					</div>
+					<div class="mb-6">
+						<textarea
+							rows="3"
+							class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none"
+							placeholder="Comentario (opcional)..."
+						></textarea>
+					</div>
+					<a
+						href="#view-menu"
+						class="w-full block p-4 bg-primary text-white text-lg font-bold rounded-lg hover:bg-green-600 transition-colors text-center"
+						>Enviar Calificación</a
+					>
+				</div>
+			</div>
+			<footer class="phone-footer"><div class="phone-footer-bar"></div></footer>
+		</div>
+	</body>
+</html>
